@@ -1,0 +1,40 @@
+# Sharing and requirements
+
+## What the user needs
+
+| Requirement | Why |
+|---|---|
+| Claude Code installed on **both** Macs | the sender agent and the receiver agent |
+| Both sessions signed into the **same** Claude.ai account | the artifact and its database are per-account |
+| A USB-C / Thunderbolt cable | Migration Assistant carries the bulk of `~` |
+| Nothing else | no server, no database, no network link between the two Macs |
+
+## The bootstrap
+
+The new Mac has no Claude Code until someone installs it, and no browser session until someone signs
+in. That is why `START-HERE.md` carries the receiver prompt in plaintext — it arrives with the bytes,
+over the cable, before any of that exists. The artifact is the shared view that comes online afterwards.
+
+Never make the artifact the only copy of an instruction.
+
+## Caveats
+
+- Bulk copies can trip data-loss-prevention or endpoint-detection tools. Tell IT before starting, not
+  after.
+- **The artifact is a shareable link even when it is private.** Treat it as public: rows, ids, generic
+  commands, pass/fail. The leak gate is the only thing standing between a "private" page and a
+  credential leak — do not skip it and do not override it.
+- Never upload `review.html`, `inventory.json`, `CHECKSUMS.txt` or `secrets/MANIFEST.md`. They are
+  local artifacts. If the bundle directory sits inside a cloud-synced folder (iCloud, Dropbox,
+  OneDrive), move it outside before capture.
+- Never migrate `/Library`, `/opt/homebrew`, `/usr/local`, or vendor helpers. The organisation
+  re-provisions them.
+- The new machine's account short name decides whether path rewriting is a non-issue or half a day.
+  Ask before capture, not after.
+
+## Transport
+
+- **Bulk of `~`** → Migration Assistant over a USB-C/Thunderbolt cable. No external drive, no Time
+  Machine, and it carries `.git`, `.ssh`, `.env` and Keychain.
+- **Everything outside `~`** → the small bundle produced by this skill.
+- **The artifact** → the command list and the shared progress view. Never bytes.
