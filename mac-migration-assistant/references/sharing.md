@@ -27,8 +27,8 @@ Never make the artifact the only copy of an instruction.
 - Never upload `review.html`, `inventory.json`, `CHECKSUMS.txt` or `secrets/MANIFEST.md`. They are
   local artifacts. If the bundle directory sits inside a cloud-synced folder (iCloud, Dropbox,
   OneDrive), move it outside before capture.
-- Never migrate `/Library`, `/opt/homebrew`, `/usr/local`, or vendor helpers. The organisation
-  re-provisions them.
+- Never hand-copy `/Library`, `/opt/homebrew`, `/usr/local`, or vendor helpers. Under an MDM the
+  organisation re-provisions them; on a personal Mac, inventory them and let the user decide.
 - The new machine's account short name decides whether path rewriting is a non-issue or half a day.
   Ask before capture, not after.
 
